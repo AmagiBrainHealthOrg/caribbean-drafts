@@ -50,7 +50,22 @@ h3{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(20px,1.9vw,
 .nv-on{color:#005BAA;box-shadow:inset 0 -3px 0 #F3903F;border-radius:0}
 .hd-act{display:flex;gap:8px;align-items:center}
 .menu{display:none;width:44px;height:44px;border-radius:999px;border:2px solid #005BAA;background:#FFFFFF;color:#005BAA;align-items:center;justify-content:center;cursor:pointer}
-@media (max-width:760px){.hd-nav{display:none}.hd-act{margin-left:auto}.menu{display:inline-flex}.hd-in{min-height:68px;gap:12px}.logo-w{font-size:26px}.logo-c{font-size:11px;padding:3px 8px}}
+.nv{white-space:nowrap}
+@media (max-width:960px){.hd-nav{display:none}.hd-act{margin-left:auto}.menu{display:inline-flex}}
+@media (max-width:760px){.hd-in{min-height:68px;gap:12px}.logo-w{font-size:26px}.logo-c{font-size:11px;padding:3px 8px}}
+/* mobile menu */
+.mnav{margin:0 0 0 auto;padding:0;border:0;width:min(400px,100%);max-width:100%;height:100%;max-height:100%;background:#FFFFFF;color:#14263A;font-family:'Baloo 2',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;box-shadow:-16px 0 40px -24px rgba(20,38,58,.6);overflow-y:auto;overscroll-behavior:contain}
+.mnav::backdrop{background:rgba(20,38,58,.45)}
+.mnav-in{display:flex;flex-direction:column;gap:20px;min-height:100%;padding:0 16px 32px}
+.mnav-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;margin:0 -16px;padding:0 16px;border-bottom:1px solid #DCE3EB}
+.mnav-hd .logo-w{font-size:26px}.mnav-hd .logo-c{font-size:11px;padding:3px 8px}.mnav .menu{display:inline-flex}
+.mnav-list{display:flex;flex-direction:column;gap:4px}
+.mnv{display:flex;align-items:center;min-height:52px;padding:10px 14px;border-radius:12px;font-family:Roboto,sans-serif;font-weight:500;font-size:18px;color:#14263A;text-decoration:none}
+.mnv:hover{background:#F4F8FC;color:#005BAA}
+.mnv[aria-current="page"]{color:#005BAA}.mnv[aria-current="page"] span{box-shadow:inset 0 -3px 0 #F3903F;padding-bottom:4px}
+.mnav .btn{justify-content:center;width:100%}
+html:has(.mnav[open]){overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.mnav[open]{animation:mnav-in .25s ease-out}.mnav[open]::backdrop{animation:mnav-fade .25s ease-out}@keyframes mnav-in{from{transform:translateX(32px);opacity:0}}@keyframes mnav-fade{from{opacity:0}}}
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(150deg,#005BAA 0%,#003F78 70%);display:flex;align-items:center}
 .hero-home{min-height:780px;padding:40px 0 150px}
@@ -170,14 +185,19 @@ h3{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(20px,1.9vw,
 </head>
 <body>
 <div id="dc-root"></div>
+<dialog class="mnav" id="site-menu" aria-label="Menu"><div class="mnav-in">
+<div class="mnav-hd"><span class="logo" aria-hidden="true"><span class="logo-w">amagi</span><span class="logo-c">Caribbean</span></span><button type="button" class="menu mnav-x" aria-label="Close menu"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
+<nav class="mnav-list" aria-label="Main"><a class="mnv" href="index.html"><span>Home</span></a><a class="mnv" href="support-our-work.html"><span>Support our work</span></a><a class="mnv" href="about.html"><span>About and partners</span></a><a class="mnv" href="contact.html" aria-current="page"><span>Contact</span></a></nav>
+<a class="btn btn-p" href="support-our-work.html"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><span>Donate</span></a>
+</div></dialog>
 <template id="dc-template">
 
 <div style="width: 100%; font-family: 'Baloo 2', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: #14263A; background: #FFFFFF; -webkit-font-smoothing: antialiased">
 <header class="hd"><div class="wrap hd-in">
 <a class="logo" href="index.html" aria-label="Amagi Caribbean, home"><span class="logo-w">amagi</span><span class="logo-c">Caribbean</span></a>
-<nav class="hd-nav" aria-label="Main"><a class="nv" href="about.html">About</a><a class="nv nv-on" href="contact.html" aria-current="page">Contact</a></nav>
+<nav class="hd-nav" aria-label="Main"><a class="nv" href="index.html">Home</a><a class="nv" href="support-our-work.html">Support our work</a><a class="nv" href="about.html">About and partners</a><a class="nv nv-on" href="contact.html" aria-current="page">Contact</a></nav>
 <div class="hd-act"><a class="btn btn-p btn-sm" href="support-our-work.html"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><span>Donate</span></a>
-<button type="button" class="menu" aria-label="Open menu"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div>
+<button type="button" class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div>
 </div></header><section class="hero hero-page">
 
 <div class="wrap hero-in"><div class="hero-card">
@@ -383,6 +403,20 @@ return {};
 
 dcBoot(Component, {"labels": false});
 }
+</script>
+<script>
+/* Mobile menu. The dialog sits outside #dc-root so the runtime's re-renders never touch it. */
+(function () {
+  var dlg = document.getElementById('site-menu');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  function btn() { return document.querySelector('#dc-root .menu'); }
+  function sync() { var b = btn(); if (b && b.getAttribute('aria-expanded') !== String(dlg.open)) b.setAttribute('aria-expanded', String(dlg.open)); }
+  document.addEventListener('click', function (e) { if (e.target.closest('#dc-root .menu')) { dlg.showModal(); sync(); } });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.mnav-x')) dlg.close(); });
+  dlg.addEventListener('close', function () { sync(); var b = btn(); if (b) b.focus(); });
+  new MutationObserver(sync).observe(document.getElementById('dc-root'), { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) { if (e.matches && dlg.open) dlg.close(); });
+})();
 </script>
 </body>
 </html>
